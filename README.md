@@ -1,18 +1,31 @@
 # Mahek Ara
 
-I build AI tools and the operations around them: reliable data, clear handoffs, and decisions that can be checked. I’m an AI engineering graduate working in program and people operations at Sambhav Foundation.
+> Reliable AI systems need more than a model call.
 
-## Current work
+I’m an AI engineer building the control plane around agents: reviewed context, executable verification, revision-safe handoffs, and evidence that can be inspected—not just generated.
 
-- **[Context Relay](https://github.com/mahekara28/context-relay)** — a local CLI, workbench, and MCP handoff for carrying reviewed task context between coding agents. [See the project](https://mahekara28.github.io/context-relay/).
-- **[Inference provider evaluation](https://mahekara.vercel.app/blog/inference-provider-evaluation)** — a workload-first comparison of documented deployment paths for Simplismart, Modal, and Baseten. It includes a [blank run sheet](https://mahekara.vercel.app/downloads/inference-run-sheet.csv) for a matched trial; it does not claim measured performance that has not been tested.
-- **[Build, Buy or Borrow](https://github.com/mahekara28/build-buy-borrow)** — a local decision tool for comparing staffing approaches against time, budget, and capacity constraints using fictional scenarios.
+## Selected systems
 
-## Writing
+### [Context Relay](https://github.com/mahekara28/context-relay)
 
-- [How I would compare inference providers for a real workload](https://mahekara.vercel.app/blog/inference-provider-evaluation)
-- [The Model Was Fast. Why Did the Agent Take 12 Seconds?](https://mahekara.vercel.app/blog/agent-latency)
-- [An Agent Is Becoming a Cloud Workload](https://mahekara.vercel.app/blog/agent-cloud-workload)
-- [Context Relay: carrying a coding task across agents](https://mahekara.vercel.app/blog/context-relay)
+A local-first system for carrying reviewed work between coding agents. It combines a TypeScript/Node CLI and service, SQLite workbench, MCP delivery, and native capture adapters for Claude Code, Codex, OpenCode, and Goose.
 
-[Portfolio](https://mahekara.vercel.app/)  · [LinkedIn](https://www.linkedin.com/in/mahek-ara/)
+The workflow keeps capture, review, and delivery separate; records provenance; requires explicit conflict resolution; and rejects stale sources, changed files, and wrong recipients. A public beta is available on [npm](https://www.npmjs.com/package/@mahekara28/context-relay), with an [interactive architecture tour](https://mahekara28.github.io/context-relay/).
+
+### [HandoffGuard](https://github.com/mahekara28/HandoffGuard)
+
+A Python/SQLite review and release gate for agent-to-agent instructions. Gemini produces structured findings; exact-quote validation, human approval, and current-revision checks enforce the boundary. Editing a packet supersedes the prior revision, so an old approval cannot release changed instructions.
+
+**Verified evidence:** 32 offline API/SDK tests and [5/5 recorded release-lifecycle checks](https://github.com/mahekara28/HandoffGuard/blob/main/docs/assets/release-check.json). [Watch the workflow](https://mahekara28.github.io/HandoffGuard/).
+
+### [REGRA](https://github.com/mahekara28/regra)
+
+Executable memory for AI code repairs: a Node library, CLI, MCP server, and local evidence dashboard. It reproduces a reviewed failure, checks the repair without sacrificing existing behavior, and stores replayable proof. Repository mode runs frozen tests against clean Git snapshots and fails closed on unstable or mutated evidence.
+
+**Verified in this audit (2026-12-01):** 56/56 tests passed locally, and the TypeScript declarations typechecked. [Explore the demo](https://mahekara28.github.io/regra/).
+
+---
+
+The through-line: schemas over prose-only contracts, human review at release boundaries, local-first state, and tests at the real CLI, MCP, storage, and browser seams.
+
+[Portfolio](https://mahekara.vercel.app/)
