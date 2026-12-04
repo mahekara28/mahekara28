@@ -1,6 +1,6 @@
 # Hi, I'm Mahek 👋
 
-I'm a developer from India. I build small tools around coding agents, mostly to make their work easier to inspect, review, and hand off.
+I'm a builder from India, focused on developer tools and DevRel. I build around coding agents and share what I learn through clear demos, docs, and developer resources.
 
 ## Projects
 
