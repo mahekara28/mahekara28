@@ -1,6 +1,6 @@
 # Hi, I'm Mahek 👋
 
-I build developer tools and work in DevRel. Right now, I'm focused on making coding-agent work easier to inspect, review, and hand off.
+I work on tools around coding agents—making their work easier to inspect, review, and hand off. I also enjoy turning what I learn into clear demos, docs, and useful resources.
 
 ## Projects
 
