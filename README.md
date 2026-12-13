@@ -1,4 +1,4 @@
-# Hi, I'm Mahek 👋
+# Hi, I'm Mahek Ara👋
 
 I work on tools around coding agents—making their work easier to inspect, review, and hand off. I also enjoy turning what I learn into clear demos, docs, and useful resources.
 
